@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quenvale</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Crect x='4.5' y='4.5' width='23' height='23' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3Cpath d='M11 9v14M16 9v14M21 9v10' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3Cpath d='M21 22h5' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#grid-wrap">Skip to table</a>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="marks" aria-hidden="true">
+      <span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span>
+    </div>
+    <div class="app" id="app">
+      <header class="top">
+        <div class="brand">
+          <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="4.5" y="4.5" width="23" height="23" fill="none" stroke="#fff" stroke-width="1.5" />
+            <path d="M11 9v14M16 9v14M21 9v10" fill="none" stroke="#fff" stroke-width="1.5" />
+            <path d="M21 22h5" fill="none" stroke="#fff" stroke-width="1.5" />
+          </svg>
+          <div class="wordmark">Quenvale</div>
+        </div>
+        <div class="file-meta" id="file-meta">sample catalogue</div>
+        <div class="top-actions">
+          <button class="btn" id="btn-open" type="button">Open</button>
+          <button class="btn" id="btn-sample" type="button">Sample</button>
+          <button class="icon-btn" id="btn-undo" type="button" title="Undo" aria-label="Undo"></button>
+          <button class="icon-btn" id="btn-redo" type="button" title="Redo" aria-label="Redo"></button>
+          <button class="btn btn-primary" id="btn-export" type="button">Export</button>
+        </div>
+      </header>
+      <div class="toolbar">
+        <div class="group">
+          <span class="label">Delimiter</span>
+          <select id="delim" aria-label="Delimiter">
+            <option value="auto">Auto</option>
+            <option value=",">Comma</option>
+            <option value=";">Semicolon</option>
+            <option value="&#9;">Tab</option>
+            <option value="|">Pipe</option>
+          </select>
+        </div>
+        <div class="group">
+          <input class="search" id="search" type="search" placeholder="Search cells" aria-label="Search cells" />
+          <button class="btn" id="btn-filter" type="button">Filter</button>
+        </div>
+        <div class="group">
+          <button class="btn" id="btn-add-row" type="button">Add row</button>
+          <button class="btn" id="btn-del-row" type="button">Delete row</button>
+          <button class="btn" id="btn-add-col" type="button">Add column</button>
+          <button class="btn" id="btn-del-col" type="button">Delete column</button>
+        </div>
+        <div class="group">
+          <button class="btn" id="btn-clean" type="button">Clean</button>
+          <button class="btn" id="btn-freeze" type="button" aria-pressed="false">Freeze first</button>
+          <button class="btn" id="btn-view" type="button" aria-pressed="false">View only</button>
+          <button class="btn" id="btn-stats" type="button" aria-pressed="false">Stats</button>
+        </div>
+      </div>
+      <div class="filter-box" id="filter-box"></div>
+      <div class="workspace">
+        <main class="grid-wrap" id="grid-wrap" tabindex="0">
+          <div class="grid" id="grid" role="grid" aria-label="CSV table"></div>
+        </main>
+        <aside class="stats" id="stats" aria-live="polite"></aside>
+      </div>
+      <footer class="status" id="status"></footer>
+    </div>
+    <div class="drop" id="drop">Drop a CSV or TSV file</div>
+    <input id="file" type="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain" hidden />
+    <div class="panel" id="panel" hidden>
+      <div class="dialog" id="dialog" role="dialog" aria-modal="true"></div>
+    </div>
+    <div id="selftest" hidden></div>
+    <script src="js/csv.js"></script>
+    <script src="js/model.js"></script>
+    <script src="js/sample.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/selftest.js"></script>
+  </body>
+</html>
